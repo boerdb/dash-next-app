@@ -4,6 +4,7 @@ import {
   amsterdamCivilNoon,
   formatDaylightDuration,
   getAstronomyInfo,
+  getClockPeriodLabel,
 } from "./sun-moon";
 import { HARLINGEN } from "@/lib/location";
 
@@ -92,5 +93,21 @@ describe("amsterdamCivilNoon", () => {
       hour12: false,
     });
     assert.equal(label, "2026-08-31 12:00:00");
+  });
+});
+
+describe("getClockPeriodLabel", () => {
+  it("volgt de klok, niet de schemering (december)", () => {
+    assert.equal(getClockPeriodLabel(new Date("2026-12-14T16:30:00+01:00")), "Middag");
+    assert.equal(getClockPeriodLabel(new Date("2026-12-14T17:30:00+01:00")), "Middag");
+    assert.equal(getClockPeriodLabel(new Date("2026-12-14T18:00:00+01:00")), "Avond");
+    assert.equal(getClockPeriodLabel(new Date("2026-12-14T23:59:00+01:00")), "Avond");
+    assert.equal(getClockPeriodLabel(new Date("2026-12-15T03:00:00+01:00")), "Nacht");
+    assert.equal(getClockPeriodLabel(new Date("2026-12-15T07:00:00+01:00")), "Ochtend");
+  });
+
+  it("gebruikt Amsterdamse tijd in de zomer", () => {
+    assert.equal(getClockPeriodLabel(new Date("2026-06-21T22:00:00+02:00")), "Avond");
+    assert.equal(getClockPeriodLabel(new Date("2026-06-21T12:00:00+02:00")), "Middag");
   });
 });

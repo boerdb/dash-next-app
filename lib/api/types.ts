@@ -363,6 +363,8 @@ export interface KnmiWaarschuwingenApi {
 
 export interface AstronomieApi {
   period: "night" | "dawn" | "day" | "evening";
+  /** Dagdeel volgens de klok: Nacht/Ochtend/Middag/Avond */
+  clockLabel: string;
   sunriseLabel: string;
   sunsetLabel: string;
   daylightHoursLabel: string;

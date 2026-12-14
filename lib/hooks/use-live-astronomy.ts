@@ -6,6 +6,7 @@ import type { AstronomieApi } from "@/lib/api/types";
 
 const defaultAstro: AstronomieApi = {
   period: "day",
+  clockLabel: "",
   sunriseLabel: "—",
   sunsetLabel: "—",
   daylightHoursLabel: "—",

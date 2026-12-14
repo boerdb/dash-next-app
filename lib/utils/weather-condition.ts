@@ -228,7 +228,7 @@ export const conditionLabels: Record<WeatherCondition, string> = {
   wind: "Wind",
   fog: "Mist",
   "night-fog": "Mist",
-  night: "Nacht",
+  night: "Helder",
   "night-partly-cloudy": "Deels bewolkt",
   "night-cloudy": "Bewolkt",
   dusk: "Schemering",

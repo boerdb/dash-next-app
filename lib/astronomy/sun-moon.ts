@@ -5,6 +5,8 @@ export type DayPeriod = "night" | "dawn" | "day" | "evening";
 
 export interface AstronomyInfo {
   period: DayPeriod;
+  /** Dagdeel volgens de klok (Amsterdam): Nacht/Ochtend/Middag/Avond */
+  clockLabel: string;
   sunrise: Date;
   sunset: Date;
   dawn: Date;
@@ -99,9 +101,24 @@ export const periodLabels: Record<DayPeriod, string> = {
   evening: "Avond",
 };
 
+/**
+ * Dagdeel volgens de klok, los van de zonnestand: in december is het om
+ * 16:30 al schemerig, maar dan is het nog geen avond (en om 17:30 geen nacht).
+ */
+export function getClockPeriodLabel(date: Date): string {
+  const min = amsterdamClockMinutes(date);
+  if (!Number.isFinite(min)) return "";
+  const h = Math.floor(min / 60);
+  if (h < 6) return "Nacht";
+  if (h < 12) return "Ochtend";
+  if (h < 18) return "Middag";
+  return "Avond";
+}
+
 export function toAstronomieApi(info: AstronomyInfo) {
   return {
     period: info.period,
+    clockLabel: info.clockLabel,
     sunriseLabel: info.sunriseLabel,
     sunsetLabel: info.sunsetLabel,
     daylightHoursLabel: info.daylightHoursLabel,
@@ -136,6 +153,7 @@ export function getAstronomyInfo(
 
   return {
     period: getDayPeriod(date, times),
+    clockLabel: getClockPeriodLabel(date),
     sunrise,
     sunset,
     dawn: times.dawn,

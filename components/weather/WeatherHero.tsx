@@ -66,7 +66,7 @@ export function WeatherHero({
   const temp = formatTemp(data.temp_c) ?? "—";
   const min = formatTemp(data.temp_min_c);
   const max = formatTemp(data.temp_max_c);
-  const periodLabel = periodLabels[astro.period];
+  const periodLabel = astro.clockLabel || periodLabels[astro.period];
   const weatherLabel = conditionLabels[condition];
   const zichtLabel =
     zicht && isFogCondition(condition) ? formatVisibility(zicht.visibilityM) : null;
