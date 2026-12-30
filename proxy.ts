@@ -7,7 +7,7 @@ import {
 } from "@/lib/auth/session";
 
 /**
- * Energie, Tahoma en Hue alleen na inloggen; Weer blijft openbaar.
+ * Energie, Tahoma, Hue en Netwerk alleen na inloggen; Weer blijft openbaar.
  * Cronjobs (ingest/tick) komen binnen met hun Bearer-geheim.
  */
 export async function proxy(request: NextRequest) {
@@ -35,8 +35,10 @@ export const config = {
     "/energie/:path*",
     "/tahoma/:path*",
     "/hue/:path*",
+    "/netwerk/:path*",
     "/api/energie/:path*",
     "/api/tahoma/:path*",
     "/api/hue/:path*",
+    "/api/netwerk/:path*",
   ],
 };

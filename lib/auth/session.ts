@@ -1,5 +1,5 @@
 /**
- * Eenvoudige wachtwoordlogin voor de tabbladen Energie, Tahoma en Hue.
+ * Eenvoudige wachtwoordlogin voor de tabbladen Energie, Tahoma, Hue en Netwerk.
  *
  * Het cookie bevat `<vervaldatum>.<handtekening>`; de handtekening is een
  * HMAC met het wachtwoord als sleutel. Wachtwoord wijzigen (DASH_PASSWORD)
@@ -18,9 +18,11 @@ export const PROTECTED_PREFIXES = [
   "/energie",
   "/tahoma",
   "/hue",
+  "/netwerk",
   "/api/energie",
   "/api/tahoma",
   "/api/hue",
+  "/api/netwerk",
 ] as const;
 
 export function isProtectedPath(pathname: string): boolean {

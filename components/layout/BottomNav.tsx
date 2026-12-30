@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { CloudSun, Zap, Blinds, Lightbulb, Lock } from "lucide-react";
+import { CloudSun, Zap, Blinds, Lightbulb, Lock, Network } from "lucide-react";
 import { isLoggedInClient, subscribeLogin } from "@/lib/auth/client";
 
-const PROTECTED = new Set(["/energie", "/tahoma", "/hue"]);
+const PROTECTED = new Set(["/energie", "/tahoma", "/hue", "/netwerk"]);
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -37,6 +37,13 @@ const links = [
     icon: Lightbulb,
     accent: "text-accent-amber",
     activeBg: "bg-accent-amber-soft",
+  },
+  {
+    href: "/netwerk",
+    label: "Netwerk",
+    icon: Network,
+    accent: "text-accent-pink",
+    activeBg: "bg-accent-pink-soft",
   },
 ] as const;
 

@@ -13,6 +13,7 @@ const badgeVariants = cva(
         danger: "bg-accent-danger/12 text-accent-danger",
         violet: "bg-accent-violet-soft text-accent-violet",
         amber: "bg-accent-amber-soft text-accent-amber",
+        pink: "bg-accent-pink-soft text-accent-pink",
       },
     },
     defaultVariants: {

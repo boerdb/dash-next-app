@@ -38,8 +38,8 @@ function LoginForm() {
         return;
       }
       notifyLoginChange();
-      router.replace(next);
-      router.refresh();
+      // Volledig laden: de router onthoudt de doorverwijzing van vóór het inloggen.
+      window.location.replace(next);
     } catch {
       setFout("Geen verbinding met de server");
     } finally {
@@ -58,10 +58,10 @@ function LoginForm() {
       <Surface className="mx-auto max-w-sm">
         <SurfaceBody className="space-y-4 text-center">
           <p className="text-sm text-surface-muted">
-            Je bent ingelogd op dit apparaat. Energie, Tahoma en Hue zijn open.
+            Je bent ingelogd op dit apparaat. Energie, Tahoma, Hue en Netwerk zijn open.
           </p>
           <div className="flex justify-center gap-2">
-            <Button onClick={() => router.replace(next)}>Verder</Button>
+            <Button onClick={() => window.location.replace(next)}>Verder</Button>
             <Button variant="outline" onClick={uitloggen}>
               <LogOut className="h-4 w-4" /> Uitloggen
             </Button>
@@ -80,7 +80,7 @@ function LoginForm() {
               <Lock className="h-5 w-5" />
             </span>
             <p className="text-sm text-surface-muted">
-              Energie, rolluiken en lampen zijn afgeschermd. Het weer is voor iedereen.
+              Energie, rolluiken, lampen en netwerk zijn afgeschermd. Het weer is voor iedereen.
             </p>
           </div>
           <label className="block space-y-1.5">

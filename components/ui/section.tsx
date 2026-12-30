@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 interface SectionProps {
   title: string;
   subtitle?: string;
-  accent?: "weather" | "energy" | "export" | "violet" | "amber";
+  accent?: "weather" | "energy" | "export" | "violet" | "amber" | "pink";
   collapsible?: boolean;
   defaultOpen?: boolean;
   children: React.ReactNode;
@@ -20,6 +20,7 @@ const accentBar: Record<NonNullable<SectionProps["accent"]>, string> = {
   export: "bg-accent-export",
   violet: "bg-accent-violet",
   amber: "bg-accent-amber",
+  pink: "bg-accent-pink",
 };
 
 export function Section({

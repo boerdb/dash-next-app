@@ -8,7 +8,8 @@ const titles: Record<string, { title: string; subtitle: string }> = {
   "/energie": { title: "Energie", subtitle: "Verbruik, zon en batterijen" },
   "/tahoma": { title: "Tahoma", subtitle: "Zonwering en rolluiken" },
   "/hue": { title: "Hue", subtitle: "Verlichting" },
-  "/login": { title: "Inloggen", subtitle: "Energie, Tahoma en Hue" },
+  "/netwerk": { title: "Netwerk", subtitle: "Internet en apparaten in huis" },
+  "/login": { title: "Inloggen", subtitle: "Energie, Tahoma, Hue en Netwerk" },
 };
 
 function todayLabel(): string {

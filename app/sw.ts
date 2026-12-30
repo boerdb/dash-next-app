@@ -28,3 +28,33 @@ const serwist = new Serwist({
 });
 
 serwist.addEventListeners();
+
+self.addEventListener("push", (event) => {
+  let data: { title?: string; body?: string; url?: string } = {};
+  try {
+    data = event.data?.json() ?? {};
+  } catch {
+    /* onleesbaar bericht: toon de standaardtekst */
+  }
+  event.waitUntil(
+    self.registration.showNotification(data.title || "ThuisDash", {
+      body: data.body || "",
+      icon: "/icons/icon-192.png",
+      data: { url: data.url || "/netwerk" },
+    })
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = new URL(event.notification.data?.url || "/netwerk", self.location.origin).href;
+  event.waitUntil(
+    (async () => {
+      const windows = await self.clients.matchAll({ type: "window" });
+      const open = windows[0];
+      if (!open) return void (await self.clients.openWindow(url));
+      await open.focus();
+      await open.navigate(url).catch(() => undefined);
+    })()
+  );
+});
